@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theo Felgines – Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F1F6F8; --surface:#FFFFFF; --ink:#12202F; --muted:#4F6272; --river:#1F3A5F; --spring:#2F8190; --line:#C9D8DF; --soft:#E3EDF1;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0E1923;--surface:#14232F;--ink:#E6EEF3;--muted:#9FB2C0;--river:#8FB4E0;--spring:#5FBBCB;--line:#27394A;--soft:#1A2D3B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1923;--surface:#14232F;--ink:#E6EEF3;--muted:#9FB2C0;--river:#8FB4E0;--spring:#5FBBCB;--line:#27394A;--soft:#1A2D3B;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--river)}
+h1,h2,h3{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bar{max-width:960px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;gap:1.25rem}
+.brand{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:1.15rem;white-space:nowrap;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:.25rem;overflow-x:auto;flex:1}
+nav a{padding:.4rem .75rem;border-radius:6px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.92rem;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--soft)}
+nav a[aria-current="page"]{color:var(--river);background:var(--soft);box-shadow:inset 0 -2px 0 var(--spring)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--spring);outline-offset:2px}
+main{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem}
+section.view{display:none}
+section.view.on{display:block}
+.hero{position:relative;padding:2.5rem 0 3rem;overflow:hidden}
+.hero svg{position:absolute;right:-40px;top:0;width:min(520px,80%);height:100%;opacity:.55;pointer-events:none}
+.hero svg path{fill:none;stroke:var(--spring);stroke-width:1.2}
+.hero h1{font-size:clamp(2.6rem,8vw,4.6rem);letter-spacing:-.02em;position:relative}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:1rem 0 1.5rem;position:relative}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;position:relative}
+.btn{display:inline-block;padding:.6rem 1.1rem;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--river);color:var(--river);background:transparent}
+.btn.fill{background:var(--river);color:var(--bg)}
+h2{font-size:2rem;margin-bottom:.4rem}
+.intro{color:var(--muted);max-width:40rem;margin:0 0 1.75rem}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:.9rem}
+.item h3{font-size:1.25rem}
+.meta{color:var(--muted);font-size:.9rem;margin:.15rem 0 .5rem}
+.item ul{margin:.4rem 0 0;padding-left:1.15rem}
+.tag{display:inline-block;font-size:.8rem;padding:.1rem .55rem;border-radius:99px;background:var(--soft);color:var(--river);margin:.4rem .3rem 0 0}
+.todo{border-style:dashed;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
+.video{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);background:var(--surface);text-align:center;padding:1rem}
+.notice{font-size:.85rem;color:var(--muted);background:var(--soft);border-radius:8px;padding:.6rem .9rem;margin-bottom:1.5rem}
+footer{max-width:960px;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+@media (max-width:560px){.brand{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="#home">Theo Felgines</a>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#career">Career</a><a href="#projects">Projects</a>
+    <a href="#international">International</a><a href="#interviews">Interviews</a><a href="#video">Video</a>
+    <a href="#documents">Documents</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="notice">Draft layout: structure and style are set. Items marked “to be completed” are placeholders for your own content.</div>
+
+<section class="view" id="home">
+  <div class="hero">
+    <svg viewBox="0 0 520 340" aria-hidden="true">
+      <path d="M0 40 C120 10 200 90 320 60 S480 20 520 50"/><path d="M0 70 C120 40 200 120 320 90 S480 50 520 80"/>
+      <path d="M0 100 C120 70 200 150 320 120 S480 80 520 110"/><path d="M0 130 C120 100 200 180 320 150 S480 110 520 140"/>
+      <path d="M0 160 C120 130 200 210 320 180 S480 140 520 170"/><path d="M0 190 C120 160 200 240 320 210 S480 170 520 200"/>
+      <path d="M0 220 C120 190 200 270 320 240 S480 200 520 230"/><path d="M0 250 C120 220 200 300 320 270 S480 230 520 260"/>
+    </svg>
+    <h1>Theo Felgines</h1>
+    <p class="lead">Engineering student in fluid mechanics at ENSEEIHT, on a work-study programme at SIAAP. Hydraulics, hydrology and flood risk management.</p>
+    <div class="btns"><a class="btn fill" href="#projects">See my projects</a><a class="btn" href="#documents">Download my CV</a></div>
+  </div>
+  <div class="grid">
+    <div class="item"><h3>What I do</h3><p class="meta">Hydraulic modelling, data analysis and mapping.</p><span class="tag">Python</span><span class="tag">QGIS</span><span class="tag">Hydra</span><span class="tag">Optimistics</span></div>
+    <div class="item"><h3>What I am looking for</h3><p class="meta">To be completed: type of role, field, location.</p></div>
+  </div>
+</section>
+
+<section class="view" id="career">
+  <h2>Career</h2>
+  <p class="intro">My path from physics to water engineering.</p>
+  <div class="item"><h3>Work-study programme in hydraulics</h3><p class="meta">SIAAP, Paris · 2026–2029</p>
+    <ul><li>Coupled hydraulic modelling of the receiving environment and the sanitation system</li><li>Flood risk management</li><li>Contribution to the Industrial Master Plan</li></ul></div>
+  <div class="item"><h3>Research laboratory internship</h3><p class="meta">LAMBE, Évry-Courcouronnes · July 2026</p>
+    <ul><li>Design of PDMS chips for microfluidic analysis</li><li>Microscope image analysis and Python programming</li></ul></div>
+  <div class="item"><h3>Engineering degree</h3><p class="meta">INP ENSEEIHT, Toulouse · 2026–2029</p></div>
+  <div class="item"><h3>Bachelor’s degree in physics</h3><p class="meta">Évry Paris-Saclay University · 2023–2026</p></div>
+</section>
+
+<section class="view" id="projects">
+  <h2>Projects</h2>
+  <p class="intro">Each project: a problem, a method, a result.</p>
+  <div class="grid">
+    <div class="item"><h3>Flows in the lymphatic channel</h3><p class="meta">LAMBE · 2026</p><p>Tracking of fluorescent nanobeads to measure trajectories and velocities.</p><span class="tag">Python</span><span class="tag">Microfluidics</span></div>
+    <div class="item todo"><h3>Project to be completed</h3><p class="meta">Title, context, tools, result, GitHub link.</p></div>
+    <div class="item todo"><h3>Project to be completed</h3><p class="meta">Add a map, a chart or a screenshot.</p></div>
+  </div>
+</section>
+
+<section class="view" id="international">
+  <h2>International projects</h2>
+  <p class="intro">Fluent English (C1, TOEIC 940/980), intermediate Spanish (B1), independent travel.</p>
+  <div class="item todo"><h3>To be completed</h3><p class="meta">Country, partners, your contribution, duration.</p></div>
+</section>
+
+<section class="view" id="interviews">
+  <h2>Interviews</h2>
+  <p class="intro">Summaries of conversations with professionals and what I took from them.</p>
+  <div class="item todo"><h3>Name, role, organisation</h3><p class="meta">Date · duration</p><p>Three or four key points, one quote, and what it changed in my project.</p></div>
+  <div class="item todo"><h3>Name, role, organisation</h3><p class="meta">Date · duration</p></div>
+</section>
+
+<section class="view" id="video">
+  <h2>Introduction video</h2>
+  <p class="intro">In English, one to two minutes.</p>
+  <div class="video">The video will appear here once it is recorded.</div>
+</section>
+
+<section class="view" id="documents">
+  <h2>Documents</h2>
+  <p class="intro">CVs and applications, available to download.</p>
+  <div class="grid">
+    <div class="item"><h3>CV in French</h3><p class="meta">PDF</p><a class="btn" href="cv-fr.pdf">Download</a></div>
+    <div class="item"><h3>CV in English</h3><p class="meta">PDF</p><a class="btn" href="cv-en.pdf">Download</a></div>
+    <div class="item"><h3>Application</h3><p class="meta">Job posting and cover letter</p><a class="btn" href="application.pdf">Download</a></div>
+  </div>
+</section>
+
+<section class="view" id="contact">
+  <h2>Contact</h2>
+  <p class="intro">The easiest way is a message on LinkedIn.</p>
+  <div class="item"><p><a href="https://linkedin.com/in/theo-felgines">linkedin.com/in/theo-felgines</a></p><p class="meta">Toulouse, France</p></div>
+</section>
+</main>
+<footer>© 2026 Theo Felgines</footer>
+
+<script>
+(function(){
+  var views=[].slice.call(document.querySelectorAll('section.view'));
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  function show(){
+    var id=(location.hash||'#home').slice(1);
+    if(!views.some(function(v){return v.id===id})) id='home';
+    views.forEach(function(v){v.classList.toggle('on',v.id===id)});
+    links.forEach(function(a){ if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show); show();
+})();
+</script>
+</body>
+</html>
