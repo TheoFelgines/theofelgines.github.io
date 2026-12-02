@@ -1,162 +1,311 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
 <title>Theo Felgines – Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@400;500;600&display=swap">
 <style>
+/* Layout: sticky tab bar, one view at a time. Welcome = hero card over a live river-flow canvas. */
 :root{
   --bg:#F1F6F8; --surface:#FFFFFF; --ink:#12202F; --muted:#4F6272; --river:#1F3A5F; --spring:#2F8190; --line:#C9D8DF; --soft:#E3EDF1;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --font-display:Newsreader,Georgia,"Times New Roman",serif;
+  --font-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){--bg:#0E1923;--surface:#14232F;--ink:#E6EEF3;--muted:#9FB2C0;--river:#8FB4E0;--spring:#5FBBCB;--line:#27394A;--soft:#1A2D3B;color-scheme:dark}
 }
 :root[data-theme="dark"]{--bg:#0E1923;--surface:#14232F;--ink:#E6EEF3;--muted:#9FB2C0;--river:#8FB4E0;--spring:#5FBBCB;--line:#27394A;--soft:#1A2D3B;color-scheme:dark}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--river)}
-h1,h2,h3{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.bar{max-width:960px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;gap:1.25rem}
-.brand{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:1.15rem;white-space:nowrap;color:var(--ink);text-decoration:none}
-nav{display:flex;gap:.25rem;overflow-x:auto;flex:1}
-nav a{padding:.4rem .75rem;border-radius:6px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.92rem;white-space:nowrap}
+a{color:var(--river)}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1rem;padding-block:.6rem}
+.brand{font-family:var(--font-display);font-weight:600;font-size:1.15rem;white-space:nowrap;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:.2rem;overflow-x:auto;flex:1;min-width:0}
+nav a{padding:.4rem .7rem;border-radius:6px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.92rem;white-space:nowrap}
 nav a:hover{color:var(--ink);background:var(--soft)}
 nav a[aria-current="page"]{color:var(--river);background:var(--soft);box-shadow:inset 0 -2px 0 var(--spring)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--spring);outline-offset:2px}
-main{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem}
+main{padding-block:1.75rem 4rem}
 section.view{display:none}
 section.view.on{display:block}
-.hero{position:relative;padding:2.5rem 0 3rem;overflow:hidden}
-.hero svg{position:absolute;right:-40px;top:0;width:min(520px,80%);height:100%;opacity:.55;pointer-events:none}
-.hero svg path{fill:none;stroke:var(--spring);stroke-width:1.2}
-.hero h1{font-size:clamp(2.6rem,8vw,4.6rem);letter-spacing:-.02em;position:relative}
-.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:1rem 0 1.5rem;position:relative}
-.btns{display:flex;gap:.6rem;flex-wrap:wrap;position:relative}
-.btn{display:inline-block;padding:.6rem 1.1rem;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--river);color:var(--river);background:transparent}
-.btn.fill{background:var(--river);color:var(--bg)}
 h2{font-size:2rem;margin-bottom:.4rem}
-.intro{color:var(--muted);max-width:40rem;margin:0 0 1.75rem}
-.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:.9rem}
-.item h3{font-size:1.25rem}
-.meta{color:var(--muted);font-size:.9rem;margin:.15rem 0 .5rem}
+h2+.intro{margin-top:0}
+.intro{color:var(--muted);max-width:40rem;margin-bottom:1.5rem}
+.sub{font-size:1.3rem;margin:1.75rem 0 .75rem}
+.row{display:grid;gap:.9rem;margin-bottom:.9rem;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;min-width:0}
+.item h3{font-size:1.2rem}
+.meta{color:var(--muted);font-size:.9rem;margin:.15rem 0 .6rem}
 .item ul{margin:.4rem 0 0;padding-left:1.15rem}
 .tag{display:inline-block;font-size:.8rem;padding:.1rem .55rem;border-radius:99px;background:var(--soft);color:var(--river);margin:.4rem .3rem 0 0}
-.todo{border-style:dashed;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
-.video{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);background:var(--surface);text-align:center;padding:1rem}
-.notice{font-size:.85rem;color:var(--muted);background:var(--soft);border-radius:8px;padding:.6rem .9rem;margin-bottom:1.5rem}
-footer{max-width:960px;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
-@media (max-width:560px){.brand{display:none}}
+.todo{border-style:dashed;color:var(--muted);background:transparent}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.btn{display:inline-block;padding:.5rem 1rem;border-radius:8px;font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--river);color:var(--river);background:transparent}
+.btn.fill{background:var(--river);color:var(--bg)}
+.video{aspect-ratio:16/9;max-width:100%;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);background:var(--surface);text-align:center;padding:1rem}
+.notice{font-size:.85rem;color:var(--muted);background:var(--soft);border-radius:8px;padding:.55rem .9rem;margin-bottom:1.25rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding-block:1.5rem 2.5rem}
+
+/* Welcome hero */
+.hero{position:relative;min-height:560px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card{position:relative;z-index:2;max-width:31rem;margin:1.25rem;padding:1.4rem 1.5rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);background:color-mix(in srgb,var(--surface) 90%,transparent)}
+.photo{width:112px;height:112px;border-radius:50%;overflow:hidden;position:relative;background:var(--soft);display:grid;place-items:center;border:2px solid var(--spring);margin-bottom:1rem;font-family:var(--font-display);font-size:2rem;color:var(--river)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card h1{font-size:clamp(2.2rem,7vw,3.4rem);letter-spacing:-.02em}
+.card .lead{font-size:1.1rem;margin-top:.7rem}
+.card .more{color:var(--muted);margin-top:.6rem}
+.blabel{position:absolute;top:.6rem;z-index:2;transform:translateX(-50%);font-size:.75rem;color:var(--muted);background:var(--bg);padding:.05rem .5rem;border-radius:99px;border:1px solid var(--line);pointer-events:none}
+.legend{position:absolute;right:max(.9rem,env(safe-area-inset-right,0px));bottom:.9rem;z-index:2;width:min(250px,calc(100% - 1.8rem));padding:.6rem .75rem;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.legend .bar2{height:8px;border-radius:4px;margin:.3rem 0 .2rem}
+.legend .lab{display:flex;justify-content:space-between;color:var(--ink);font-variant-numeric:tabular-nums}
+.legend p{margin-top:.4rem;line-height:1.4}
+
+@media (max-width:680px){
+  .row{grid-template-columns:minmax(0,1fr)}
+  .brand{display:none}
+  .hero{min-height:660px}
+  .card{margin:.8rem}
+}
 </style>
-</head>
-<body>
-<header class="top"><div class="bar">
-  <a class="brand" href="#home">Theo Felgines</a>
+
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#welcome">Theo Felgines</a>
   <nav id="nav" aria-label="Main navigation">
-    <a href="#home">Home</a><a href="#career">Career</a><a href="#projects">Projects</a>
-    <a href="#international">International</a><a href="#interviews">Interviews</a><a href="#video">Video</a>
-    <a href="#documents">Documents</a><a href="#contact">Contact</a>
+    <a href="#welcome">Welcome</a><a href="#projects">Projects</a><a href="#career">Career</a><a href="#mobility">Mobility</a>
+    <a href="#passions">Passions</a><a href="#civic">Civic Engagement</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
-<main>
-<div class="notice">Draft layout: structure and style are set. Items marked “to be completed” are placeholders for your own content.</div>
+<main class="wrap">
+<div class="notice">Draft layout: dashed cards are placeholders to complete with your own content.</div>
 
-<section class="view" id="home">
-  <div class="hero">
-    <svg viewBox="0 0 520 340" aria-hidden="true">
-      <path d="M0 40 C120 10 200 90 320 60 S480 20 520 50"/><path d="M0 70 C120 40 200 120 320 90 S480 50 520 80"/>
-      <path d="M0 100 C120 70 200 150 320 120 S480 80 520 110"/><path d="M0 130 C120 100 200 180 320 150 S480 110 520 140"/>
-      <path d="M0 160 C120 130 200 210 320 180 S480 140 520 170"/><path d="M0 190 C120 160 200 240 320 210 S480 170 520 200"/>
-      <path d="M0 220 C120 190 200 270 320 240 S480 200 520 230"/><path d="M0 250 C120 220 200 300 320 270 S480 230 520 260"/>
-    </svg>
-    <h1>Theo Felgines</h1>
-    <p class="lead">Engineering student in fluid mechanics at ENSEEIHT, on a work-study programme at SIAAP. Hydraulics, hydrology and flood risk management.</p>
-    <div class="btns"><a class="btn fill" href="#projects">See my projects</a><a class="btn" href="#documents">Download my CV</a></div>
-  </div>
-  <div class="grid">
-    <div class="item"><h3>What I do</h3><p class="meta">Hydraulic modelling, data analysis and mapping.</p><span class="tag">Python</span><span class="tag">QGIS</span><span class="tag">Hydra</span><span class="tag">Optimistics</span></div>
-    <div class="item"><h3>What I am looking for</h3><p class="meta">To be completed: type of role, field, location.</p></div>
+<!-- WELCOME -->
+<section class="view" id="welcome">
+  <div class="hero" id="hero">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <span class="blabel" id="blabel">Bridge</span>
+    <div class="card">
+      <div class="photo"><span>TF</span><img src="CvDehors.jpeg" alt="Portrait of Theo Felgines" onerror="this.remove()"></div>
+      <h1>Theo Felgines</h1>
+      <p class="lead">Engineering student at the N7 (INP-ENSEEIHT, Toulouse) and apprentice at SIAAP in Paris.</p>
+      <p class="more">I work on hydraulics, hydrology and flood risk, from the coupled modelling of rivers and sewer systems to data analysis with Python and QGIS.</p>
+      <span class="tag">Student at the N7</span><span class="tag">Apprentice at SIAAP</span>
+    </div>
+    <div class="legend">
+      <div class="lab"><span>Flow speed</span></div>
+      <div class="bar2" id="lbar"></div>
+      <div class="lab"><span>0.8 m/s</span><span>1.6 m/s</span></div>
+      <p>Illustrative model: the section narrows under the bridge, so the flow speeds up (Q = u · w · h).</p>
+    </div>
   </div>
 </section>
 
-<section class="view" id="career">
-  <h2>Career</h2>
-  <p class="intro">My path from physics to water engineering.</p>
-  <div class="item"><h3>Work-study programme in hydraulics</h3><p class="meta">SIAAP, Paris · 2026–2029</p>
-    <ul><li>Coupled hydraulic modelling of the receiving environment and the sanitation system</li><li>Flood risk management</li><li>Contribution to the Industrial Master Plan</li></ul></div>
-  <div class="item"><h3>Research laboratory internship</h3><p class="meta">LAMBE, Évry-Courcouronnes · July 2026</p>
-    <ul><li>Design of PDMS chips for microfluidic analysis</li><li>Microscope image analysis and Python programming</li></ul></div>
-  <div class="item"><h3>Engineering degree</h3><p class="meta">INP ENSEEIHT, Toulouse · 2026–2029</p></div>
-  <div class="item"><h3>Bachelor’s degree in physics</h3><p class="meta">Évry Paris-Saclay University · 2023–2026</p></div>
-</section>
-
+<!-- PROJECTS -->
 <section class="view" id="projects">
   <h2>Projects</h2>
-  <p class="intro">Each project: a problem, a method, a result.</p>
-  <div class="grid">
-    <div class="item"><h3>Flows in the lymphatic channel</h3><p class="meta">LAMBE · 2026</p><p>Tracking of fluorescent nanobeads to measure trajectories and velocities.</p><span class="tag">Python</span><span class="tag">Microfluidics</span></div>
-    <div class="item todo"><h3>Project to be completed</h3><p class="meta">Title, context, tools, result, GitHub link.</p></div>
-    <div class="item todo"><h3>Project to be completed</h3><p class="meta">Add a map, a chart or a screenshot.</p></div>
+  <p class="intro">School and company projects. Each one: a problem, a method, a result.</p>
+  <h3 class="sub">School projects</h3>
+  <div class="row" style="--n:2">
+    <div class="item todo"><h3>School project to be completed</h3><p class="meta">Title, context, tools, result.</p></div>
+    <div class="item todo"><h3>School project to be completed</h3><p class="meta">Add a map, a chart or a screenshot.</p></div>
+  </div>
+  <h3 class="sub">Company projects</h3>
+  <div class="row" style="--n:2">
+    <div class="item"><h3>Coupled hydraulic modelling</h3><p class="meta">SIAAP, Paris · 2026–2029</p><p>Receiving environment and sanitation system, flood risk management, contribution to the Industrial Master Plan.</p><span class="tag">Hydra</span><span class="tag">Optimistics</span><span class="tag">QGIS</span></div>
+    <div class="item"><h3>Flows in the lymphatic channel</h3><p class="meta">LAMBE, Évry-Courcouronnes · July 2026</p><p>PDMS microfluidic chips and tracking of fluorescent nanobeads to measure trajectories and velocities.</p><span class="tag">Python</span><span class="tag">Microfluidics</span></div>
   </div>
 </section>
 
-<section class="view" id="international">
-  <h2>International projects</h2>
-  <p class="intro">Fluent English (C1, TOEIC 940/980), intermediate Spanish (B1), independent travel.</p>
-  <div class="item todo"><h3>To be completed</h3><p class="meta">Country, partners, your contribution, duration.</p></div>
-</section>
-
-<section class="view" id="interviews">
-  <h2>Interviews</h2>
-  <p class="intro">Summaries of conversations with professionals and what I took from them.</p>
-  <div class="item todo"><h3>Name, role, organisation</h3><p class="meta">Date · duration</p><p>Three or four key points, one quote, and what it changed in my project.</p></div>
-  <div class="item todo"><h3>Name, role, organisation</h3><p class="meta">Date · duration</p></div>
-</section>
-
-<section class="view" id="video">
-  <h2>Introduction video</h2>
-  <p class="intro">In English, one to two minutes.</p>
-  <div class="video">The video will appear here once it is recorded.</div>
-</section>
-
-<section class="view" id="documents">
-  <h2>Documents</h2>
-  <p class="intro">CVs and applications, available to download.</p>
-  <div class="grid">
-    <div class="item"><h3>CV in French</h3><p class="meta">PDF</p><a class="btn" href="cv-fr.pdf">Download</a></div>
-    <div class="item"><h3>CV in English</h3><p class="meta">PDF</p><a class="btn" href="cv-en.pdf">Download</a></div>
-    <div class="item"><h3>Application</h3><p class="meta">Job posting and cover letter</p><a class="btn" href="application.pdf">Download</a></div>
+<!-- CAREER -->
+<section class="view" id="career">
+  <h2>Career</h2>
+  <p class="intro">An application, my CVs, what I learned from professionals, and my introduction video.</p>
+  <div class="row" style="--n:1">
+    <div class="item"><h3>Coastal Risk Engineer – Numerical Modeller</h3><p class="meta">BRGM, Pessac · job offer and the cover letter I wrote for it</p>
+      <div class="btns"><a class="btn" href="offre_BRGM_ingenieur_risques_littoraux_EN.pdf">Job offer (EN)</a><a class="btn" href="offre_BRGM_ingenieur_risques_littoraux.pdf">Job offer (FR)</a><a class="btn" href="cover_letter_BRGM_EN.pdf">Cover letter (EN)</a><a class="btn" href="lettre_motivation_BRGM.pdf">Cover letter (FR)</a></div></div>
+  </div>
+  <div class="row" style="--n:3">
+    <div class="item"><h3>CV in French</h3><p class="meta">PDF</p><div class="btns"><a class="btn" href="cv_Francais.pdf">Download</a></div></div>
+    <div class="item"><h3>CV in English</h3><p class="meta">PDF</p><div class="btns"><a class="btn" href="CV_Anglais.pdf">Download</a></div></div>
+    <div class="item"><h3>LinkedIn</h3><p class="meta">theo-felgines</p><div class="btns"><a class="btn" href="https://linkedin.com/in/theo-felgines">Open profile</a></div></div>
+  </div>
+  <div class="row" style="--n:2">
+    <div class="item todo"><h3>Interview 1</h3><p class="meta">Name, role, organisation · date</p><p>Key points, one quote, and what it changed in my project.</p></div>
+    <div class="item todo"><h3>Interview 2</h3><p class="meta">Name, role, organisation · date</p><p>Key points, one quote, and what it changed in my project.</p></div>
+  </div>
+  <div class="row" style="--n:1">
+    <div class="video">Introduction video in English (3 minutes), to be added once recorded.</div>
   </div>
 </section>
 
+<!-- MOBILITY -->
+<section class="view" id="mobility">
+  <h2>Mobility</h2>
+  <p class="intro">Fluent English (C1, TOEIC 940/980) and intermediate Spanish (B1), put to use abroad.</p>
+  <div class="row" style="--n:2">
+    <div class="item todo"><h3>Mobility 1</h3><p class="meta">Country, dates, what I did there.</p></div>
+    <div class="item todo"><h3>Mobility 2</h3><p class="meta">Country, dates, what I did there.</p></div>
+  </div>
+  <div class="row" style="--n:3">
+    <div class="item todo"><h3>Upcoming project</h3><p class="meta">To be completed.</p></div>
+    <div class="item todo"><h3>Upcoming project</h3><p class="meta">To be completed.</p></div>
+    <div class="item todo"><h3>Upcoming project</h3><p class="meta">To be completed.</p></div>
+  </div>
+</section>
+
+<!-- PASSIONS -->
+<section class="view" id="passions">
+  <h2>Passions</h2>
+  <p class="intro">What I do outside of work.</p>
+  <div class="row" style="--n:1"><div class="item todo"><h3>To be completed</h3><p class="meta">Sports, trips, board games: add a few lines and photos.</p></div></div>
+</section>
+
+<!-- CIVIC -->
+<section class="view" id="civic">
+  <h2>Civic Engagement</h2>
+  <p class="intro">How I take part in the life of my school and my community.</p>
+  <div class="row" style="--n:1"><div class="item todo"><h3>To be completed</h3><p class="meta">Associations, student life, volunteering.</p></div></div>
+</section>
+
+<!-- CONTACT -->
 <section class="view" id="contact">
   <h2>Contact</h2>
-  <p class="intro">The easiest way is a message on LinkedIn.</p>
-  <div class="item"><p><a href="https://linkedin.com/in/theo-felgines">linkedin.com/in/theo-felgines</a></p><p class="meta">Toulouse, France</p></div>
+  <p class="intro">The easiest way to reach me is a message on LinkedIn.</p>
+  <div class="row" style="--n:1"><div class="item"><p><a href="https://linkedin.com/in/theo-felgines">linkedin.com/in/theo-felgines</a></p><p class="meta">Toulouse, France</p></div></div>
 </section>
 </main>
-<footer>© 2026 Theo Felgines</footer>
+<footer><div class="wrap">© 2026 Theo Felgines</div></footer>
 
 <script>
 (function(){
+  /* ---------- Tabs ---------- */
   var views=[].slice.call(document.querySelectorAll('section.view'));
   var links=[].slice.call(document.querySelectorAll('#nav a'));
   function show(){
-    var id=(location.hash||'#home').slice(1);
-    if(!views.some(function(v){return v.id===id})) id='home';
+    var id=(location.hash||'#welcome').slice(1);
+    if(!views.some(function(v){return v.id===id})) id='welcome';
     views.forEach(function(v){v.classList.toggle('on',v.id===id)});
     links.forEach(function(a){ if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0,0);
+    if(window.__flow){ if(id==='welcome') window.__flow.start(); else window.__flow.stop(); }
   }
-  window.addEventListener('hashchange',show); show();
+
+  /* ---------- River flow under a bridge ----------
+     Simplified model: constant discharge Q and depth, so speed u = Q/(w·h) rises where the
+     channel width w(x) narrows under the bridge. Streamlines keep a fixed fraction of the width. */
+  var cv=document.getElementById('flow'), host=document.getElementById('hero');
+  var ctx=cv.getContext('2d'), blabel=document.getElementById('blabel'), lbar=document.getElementById('lbar');
+  var W=0,H=0,dpr=1,yc=0,W0=0,xb=0,sg=60,D=0,parts=[],raf=0,running=false,last=0,lastDark=null;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PXS=62, RMAX=2;
+  var LIGHT=[[90,160,190],[31,100,125],[205,110,20]], DARKS=[[143,196,216],[95,187,203],[240,170,60]];
+  var STOPS=LIGHT;
+  function isDark(){var t=document.documentElement.getAttribute('data-theme'); if(t) return t==='dark'; return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches}
+  function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+  function colAt(t,al){
+    t=Math.max(0,Math.min(1,t));
+    var c=t<.5?mix(STOPS[0],STOPS[1],t*2):mix(STOPS[1],STOPS[2],(t-.5)*2);
+    return 'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+al+')';
+  }
+  function paintLegend(){ lbar.style.background='linear-gradient(90deg,'+colAt(0,1)+','+colAt(.5,1)+','+colAt(1,1)+')'; }
+  function wAt(x){var d=(x-xb)/sg; return W0-D*Math.exp(-d*d);}
+  function dwdx(x){var d=(x-xb)/sg; return 2*D*d/sg*Math.exp(-d*d);}
+  function initParts(){
+    parts=[]; var n=Math.max(70,Math.round(W*H/2800));
+    for(var i=0;i<n;i++) parts.push({x:Math.random()*W,e:(Math.random()*2-1)*.92});
+  }
+  function resize(){
+    var w=host.clientWidth,h=host.clientHeight; if(!w||!h) return;
+    var r=Math.min(2,window.devicePixelRatio||1);
+    if(w===W&&h===H&&r===dpr) return;
+    W=w;H=h;dpr=r; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    yc=H*.5; W0=H*.8; xb=W*.72; sg=Math.max(55,W*.08); D=.5*W0;
+    blabel.style.left=xb+'px';
+    initParts(); if(!running) draw();
+  }
+  function draw(){
+    if(!W) return;
+    var dk=isDark(); if(dk!==lastDark){lastDark=dk;STOPS=dk?DARKS:LIGHT;paintLegend();}
+    var cs=getComputedStyle(document.documentElement);
+    var soft=cs.getPropertyValue('--soft').trim(), spring=cs.getPropertyValue('--spring').trim(),
+        river=cs.getPropertyValue('--river').trim(), ink=cs.getPropertyValue('--ink').trim();
+    var x,i,e;
+    ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha=.10; ctx.fillStyle=spring; ctx.fillRect(0,0,W,H); ctx.globalAlpha=1;
+    ctx.fillStyle=soft;
+    ctx.beginPath(); ctx.moveTo(0,0); for(x=0;x<=W;x+=4) ctx.lineTo(x,yc-wAt(x)/2); ctx.lineTo(W,0); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0,H); for(x=0;x<=W;x+=4) ctx.lineTo(x,yc+wAt(x)/2); ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle=spring; ctx.globalAlpha=.7; ctx.lineWidth=1.5;
+    ctx.beginPath(); for(x=0;x<=W;x+=4){ if(x===0) ctx.moveTo(x,yc-wAt(x)/2); else ctx.lineTo(x,yc-wAt(x)/2);} ctx.stroke();
+    ctx.beginPath(); for(x=0;x<=W;x+=4){ if(x===0) ctx.moveTo(x,yc+wAt(x)/2); else ctx.lineTo(x,yc+wAt(x)/2);} ctx.stroke();
+    ctx.globalAlpha=1;
+    /* velocity field: arrows along streamlines, length and colour follow speed */
+    ctx.lineWidth=1.3; ctx.lineCap='round';
+    for(var gx=30; gx<W; gx+=40){
+      var w=wAt(gx), r=W0/w, t=(r-1)/(RMAX-1);
+      for(var k=0;k<7;k++){
+        e=-.84+k*.28;
+        var y=yc+e*w/2, ang=Math.atan(e*dwdx(gx)/2), cx=Math.cos(ang), sx=Math.sin(ang), len=11*r;
+        var x1=gx-len/2*cx, y1=y-len/2*sx, x2=gx+len/2*cx, y2=y+len/2*sx;
+        ctx.strokeStyle=colAt(t,.85);
+        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+        ctx.moveTo(x2,y2); ctx.lineTo(x2-4*Math.cos(ang-.5),y2-4*Math.sin(ang-.5));
+        ctx.moveTo(x2,y2); ctx.lineTo(x2-4*Math.cos(ang+.5),y2-4*Math.sin(ang+.5));
+        ctx.stroke();
+      }
+    }
+    /* particles */
+    ctx.lineWidth=1.8;
+    for(i=0;i<parts.length;i++){
+      var p=parts[i], rr=W0/wAt(p.x), xa=p.x-PXS*rr*.12;
+      ctx.strokeStyle=colAt((rr-1)/(RMAX-1),.9);
+      ctx.beginPath(); ctx.moveTo(xa,yc+p.e*wAt(xa)/2); ctx.lineTo(p.x,yc+p.e*wAt(p.x)/2); ctx.stroke();
+    }
+    /* bridge deck, seen from above */
+    ctx.fillStyle=ink; ctx.globalAlpha=.12; ctx.fillRect(xb-14,0,28,H); ctx.globalAlpha=.6;
+    ctx.strokeStyle=river; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(xb-14,0); ctx.lineTo(xb-14,H); ctx.moveTo(xb+14,0); ctx.lineTo(xb+14,H); ctx.stroke();
+    ctx.globalAlpha=1;
+  }
+  function step(dt){
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      p.x+=PXS*(W0/wAt(p.x))*dt;
+      p.e+=(Math.random()-.5)*.35*dt; if(p.e>.94)p.e=.94; if(p.e<-.94)p.e=-.94;
+      if(p.x>W+10){p.x=-10-Math.random()*40;p.e=(Math.random()*2-1)*.92;}
+    }
+  }
+  function loop(t){
+    if(!running) return;
+    var dt=Math.min(.05,(t-last)/1000||.016); last=t; step(dt); draw(); raf=requestAnimationFrame(loop);
+  }
+  function start(){
+    resize();
+    if(reduce){draw();return;}
+    if(running) return;
+    running=true; last=performance.now(); raf=requestAnimationFrame(loop);
+  }
+  function stop(){running=false; cancelAnimationFrame(raf);}
+  window.__flow={start:start,stop:stop};
+  if(window.ResizeObserver) new ResizeObserver(function(){resize();}).observe(host);
+  window.addEventListener('resize',resize);
+  window.addEventListener('hashchange',show);
+  show();
 })();
 </script>
+
 </body>
 </html>
