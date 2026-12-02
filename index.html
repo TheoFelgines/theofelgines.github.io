@@ -12,14 +12,15 @@
 /* Layout: sticky tab bar, one view at a time. Welcome = hero card over a live river-flow canvas. */
 :root{
   --bg:#F1F6F8; --surface:#FFFFFF; --ink:#12202F; --muted:#4F6272; --river:#1F3A5F; --spring:#2F8190; --line:#C9D8DF; --soft:#E3EDF1;
+  --leaf:#2E7D5B;--ember:#C86A1B;
   --font-display:Newsreader,Georgia,"Times New Roman",serif;
   --font-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#0E1923;--surface:#14232F;--ink:#E6EEF3;--muted:#9FB2C0;--river:#8FB4E0;--spring:#5FBBCB;--line:#27394A;--soft:#1A2D3B;color-scheme:dark}
+  :root:not([data-theme="light"]){--bg:#0E1923;--surface:#14232F;--ink:#E6EEF3;--muted:#9FB2C0;--river:#8FB4E0;--spring:#5FBBCB;--line:#27394A;--soft:#1A2D3B;--leaf:#5DBB8A;--ember:#F0A04B;color-scheme:dark}
 }
-:root[data-theme="dark"]{--bg:#0E1923;--surface:#14232F;--ink:#E6EEF3;--muted:#9FB2C0;--river:#8FB4E0;--spring:#5FBBCB;--line:#27394A;--soft:#1A2D3B;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0E1923;--surface:#14232F;--ink:#E6EEF3;--muted:#9FB2C0;--river:#8FB4E0;--spring:#5FBBCB;--line:#27394A;--soft:#1A2D3B;--leaf:#5DBB8A;--ember:#F0A04B;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-body)}
@@ -72,6 +73,38 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 .legend .lab{display:flex;justify-content:space-between;color:var(--ink);font-variant-numeric:tabular-nums}
 .legend p{margin-top:.4rem;line-height:1.4}
 
+.ico{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.3rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.item.next{border-style:dashed;border-color:var(--spring)}
+.tag .ico{width:1.4em;height:1.4em;vertical-align:-.35em}
+.mails{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.mails li{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline}
+.mails .who{color:var(--muted);font-size:.88rem;min-width:5.5rem}
+.mails a{overflow-wrap:anywhere}
+.mail{overflow-wrap:anywhere}
+
+.scene{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:2rem 1.5rem;margin-bottom:1rem;background:var(--bg)}
+.scene>.row{position:relative;z-index:1}
+.scene>.row:last-child{margin-bottom:0}
+.scene .item{background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent)}
+.scene .item.next{border-style:dashed;border-color:var(--spring)}
+.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.corner{position:absolute;width:min(44%,300px);height:auto;pointer-events:none}
+.corner.tl{top:0;left:0}
+.corner.tr{top:0;right:0;transform:scaleX(-1)}
+.corner.bl{bottom:0;left:0;transform:scaleY(-1)}
+.corner.br{bottom:0;right:0;transform:scale(-1,-1)}
+.corner.ml{top:38%;left:0;width:min(26%,170px)}
+.corner.mr{top:38%;right:0;width:min(26%,170px);transform:scaleX(-1)}
+.lf{fill:var(--leaf);fill-opacity:.3;stroke:var(--leaf);stroke-opacity:.55;stroke-width:.8}
+.rv{fill:none;stroke:var(--spring);stroke-linecap:round}
+.rv.wide{stroke-opacity:.16;stroke-width:26}
+.rv.thin{stroke-opacity:.5;stroke-width:2}
+
+.board-sq{fill:var(--river);fill-opacity:.15}
+.stats{font-variant-numeric:tabular-nums;margin-top:.2rem}
+.games{list-style:none;margin:.4rem 0 0;padding:0}
+.games li{padding:.1rem 0}
+
 @media (max-width:680px){
   .row{grid-template-columns:minmax(0,1fr)}
   .brand{display:none}
@@ -115,11 +148,17 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 <!-- PROJECTS -->
 <section class="view" id="projects">
   <h2>Projects</h2>
-  <p class="intro">School and company projects. Each one: a problem, a method, a result.</p>
-  <h3 class="sub">School projects</h3>
+  <p class="intro">University, Erasmus and company projects. Each one: a problem, a method, a result.</p>
+  <h3 class="sub">University of Évry Paris-Saclay</h3>
   <div class="row" style="--n:2">
-    <div class="item todo"><h3>School project to be completed</h3><p class="meta">Title, context, tools, result.</p></div>
-    <div class="item todo"><h3>School project to be completed</h3><p class="meta">Add a map, a chart or a screenshot.</p></div>
+    <div class="item"><h3>Thermoacoustics: the engine</h3><p class="meta">L2 Physics · 2024–2025</p><p>A tube that sings with heat: a thermoacoustic engine, first tried with a steel tube, then made to work with a glass tube heated by an ethanol lamp and tantalum wire.</p><span class="tag">Experiment</span><span class="tag">3D printing</span><span class="tag">Report in French</span><div class="btns"><a class="btn" href="rapport_thermoacoustique_24-25.pdf">Read the report</a></div></div>
+    <div class="item"><h3>Thermoacoustics: the heat pump</h3><p class="meta">L3 Physics · 2025–2026</p><p>The same phenomenon in reverse: a loudspeaker drives the air in a tube, and plastic stacks we built create a temperature difference across them.</p><span class="tag">Experiment</span><span class="tag">3D printing</span><span class="tag">Report in French</span><div class="btns"><a class="btn" href="rapport_thermoacoustique_25-26.pdf">Read the report</a></div></div>
+  </div>
+  <h3 class="sub">Projects in Spanish</h3>
+  <p class="intro">Two reports written in Spanish at UNIE Universidad in Madrid, during my Erasmus. More about it in the <a href="#mobility">Mobility</a> tab.</p>
+  <div class="row" style="--n:2">
+    <div class="item"><h3>Ecuación de calor en 2D</h3><p class="meta">2D heat equation · group of three</p><p>Solving the 2D heat equation in Python with the implicit method: transient and steady-state solutions, plus a convergence analysis.</p><span class="tag">Python</span><span class="tag">Report in Spanish</span><div class="btns"><a class="btn" href="Practica_Modelizacion.pdf">Read the report</a></div></div>
+    <div class="item"><h3>Efecto Hall sobre semiconductor n</h3><p class="meta">Hall effect in an n-type semiconductor · group of three</p><p>Three experiments on the Hall effect: Hall voltage against current, magnetic field and temperature, giving the carrier density and a band gap energy close to the tabulated value.</p><span class="tag">Experiment</span><span class="tag">Report in Spanish</span><div class="btns"><a class="btn" href="Practica_solido.pdf">Read the report</a></div></div>
   </div>
   <h3 class="sub">Company projects</h3>
   <div class="row" style="--n:2">
@@ -154,36 +193,78 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 <section class="view" id="mobility">
   <h2>Mobility</h2>
   <p class="intro">Fluent English (C1, TOEIC 940/980) and intermediate Spanish (B1), put to use abroad.</p>
+  <h3 class="sub">Completed mobilities</h3>
   <div class="row" style="--n:2">
-    <div class="item todo"><h3>Mobility 1</h3><p class="meta">Country, dates, what I did there.</p></div>
-    <div class="item todo"><h3>Mobility 2</h3><p class="meta">Country, dates, what I did there.</p></div>
+    <div class="item"><h3>Malta</h3><p class="meta">Summer 2019 · two months of internships</p><p>Prospecting internships in Malta. My first time experiencing daily life in English.</p></div>
+    <div class="item"><h3>Madrid, Spain</h3><p class="meta">Erasmus semester at UNIE Universidad · January to May 2026</p><p>My last year of the bachelor's degree in physics. All classes were in Spanish, so it was a real challenge. The two reports I wrote there are in the <a href="#projects">Projects</a> tab.</p></div>
   </div>
+  <h3 class="sub">Planned or considered</h3>
   <div class="row" style="--n:3">
-    <div class="item todo"><h3>Upcoming project</h3><p class="meta">To be completed.</p></div>
-    <div class="item todo"><h3>Upcoming project</h3><p class="meta">To be completed.</p></div>
-    <div class="item todo"><h3>Upcoming project</h3><p class="meta">To be completed.</p></div>
+    <div class="item next"><h3>The Netherlands</h3><p class="meta">Coastal flood protection</p><p>Deltares and TU Delft, in the country of the Delta Works.</p><p class="meta">Deltares is an independent institute in Delft for applied research on water, flood protection and the subsurface.</p></div>
+    <div class="item next"><h3>Québec, Canada</h3><p class="meta">Rivers, dams and coastal erosion</p><p>UQAR in Rimouski on coastal erosion, INRS in Québec City on hydrology, and the Hydro-Québec dams.</p></div>
+    <div class="item next"><h3>La Réunion</h3><p class="meta">Coastal risk on a tropical island</p><p>Cyclones, swell and coastal erosion, with the BRGM regional office and the University of La Réunion.</p></div>
   </div>
 </section>
 
 <!-- PASSIONS -->
 <section class="view" id="passions">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="lf-leaf"><path d="M0 0C20-30 80-42 130-14C90 14 40 20 0 0Z"/><path d="M0 0L122-12" fill="none"/></g></defs></svg>
   <h2>Passions</h2>
-  <p class="intro">What I do outside of work.</p>
-  <div class="row" style="--n:1"><div class="item todo"><h3>To be completed</h3><p class="meta">Sports, trips, board games: add a few lines and photos.</p></div></div>
+  <p class="intro">What I do outside of work, starting with long journeys under my own power.</p>
+  <h3 class="sub">Independent journeys</h3>
+  <div class="scene">
+    <svg class="art" viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="rv wide" d="M-20 250 C150 170 270 330 480 270 S790 180 980 260"/><path class="rv thin" transform="translate(0 -9)" d="M-20 250 C150 170 270 330 480 270 S790 180 980 260"/><path class="rv thin" transform="translate(0 9)" d="M-20 250 C150 170 270 330 480 270 S790 180 980 260"/></svg>
+    <svg class="corner tl" viewBox="0 0 300 260" aria-hidden="true"><use href="#lf-leaf" class="lf" transform="rotate(18) scale(2)"/><use href="#lf-leaf" class="lf" transform="rotate(44) scale(1.65)"/><use href="#lf-leaf" class="lf" transform="rotate(70) scale(1.3)"/><use href="#lf-leaf" class="lf" transform="rotate(-8) scale(1.45)"/></svg><svg class="corner tr" viewBox="0 0 300 260" aria-hidden="true"><use href="#lf-leaf" class="lf" transform="rotate(18) scale(2)"/><use href="#lf-leaf" class="lf" transform="rotate(44) scale(1.65)"/><use href="#lf-leaf" class="lf" transform="rotate(70) scale(1.3)"/><use href="#lf-leaf" class="lf" transform="rotate(-8) scale(1.45)"/></svg><svg class="corner bl" viewBox="0 0 300 260" aria-hidden="true"><use href="#lf-leaf" class="lf" transform="rotate(18) scale(2)"/><use href="#lf-leaf" class="lf" transform="rotate(44) scale(1.65)"/><use href="#lf-leaf" class="lf" transform="rotate(70) scale(1.3)"/><use href="#lf-leaf" class="lf" transform="rotate(-8) scale(1.45)"/></svg><svg class="corner br" viewBox="0 0 300 260" aria-hidden="true"><use href="#lf-leaf" class="lf" transform="rotate(18) scale(2)"/><use href="#lf-leaf" class="lf" transform="rotate(44) scale(1.65)"/><use href="#lf-leaf" class="lf" transform="rotate(70) scale(1.3)"/><use href="#lf-leaf" class="lf" transform="rotate(-8) scale(1.45)"/></svg><svg class="corner ml" viewBox="0 0 300 260" aria-hidden="true"><use href="#lf-leaf" class="lf" transform="rotate(18) scale(2)"/><use href="#lf-leaf" class="lf" transform="rotate(44) scale(1.65)"/><use href="#lf-leaf" class="lf" transform="rotate(70) scale(1.3)"/></svg><svg class="corner mr" viewBox="0 0 300 260" aria-hidden="true"><use href="#lf-leaf" class="lf" transform="rotate(18) scale(2)"/><use href="#lf-leaf" class="lf" transform="rotate(44) scale(1.65)"/><use href="#lf-leaf" class="lf" transform="rotate(70) scale(1.3)"/></svg>
+    <div class="row" style="--n:3">
+      <div class="item"><h3>Biarritz to Locquirec</h3><p class="meta">Cycling north, back up to Brittany.</p><p class="stats"><strong>1,054 km</strong> in 9 days</p><span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16 9.5 8H13M13 8l5 8M9.5 8 12 16M14 8h2.5"/></svg> Bike</span></div>
+      <div class="item"><h3>GR20</h3><p class="meta">Crossing of Corsica on foot.</p><p class="stats"><strong>180 km</strong> in 12 days<br>16,000 m of ascent</p><span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6v6c0 2 2 2.5 5 3.5 3 1 4 2 4 4.5v1H5Z"/><path d="M5 19h15M7.5 7.5h2.5M7.5 10.5h2.5"/></svg> Hiking</span></div>
+      <div class="item"><h3>The Rhône by kayak</h3><p class="meta">From Geneva down to the sea.</p><p class="stats"><strong>551 km</strong> in 12 days</p><span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12C6 8.5 18 8.5 22.5 12 18 15.5 6 15.5 1.5 12Z"/><ellipse cx="12" cy="12" rx="3" ry="1.5"/><path d="M7 3.5 17 20.5"/><path d="M8.6 2.5 5.4 4.5M18.6 19.5 15.4 21.5"/></svg> Kayak</span></div>
+    </div>
+    <div class="row" style="--n:1">
+      <div class="item next"><h3>GR R2, crossing of Réunion</h3><p class="meta">Planned for next summer.</p><span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6v6c0 2 2 2.5 5 3.5 3 1 4 2 4 4.5v1H5Z"/><path d="M5 19h15M7.5 7.5h2.5M7.5 10.5h2.5"/></svg> Hiking</span><span class="tag">Coming up</span></div>
+    </div>
+  </div>
+  <h3 class="sub">Board games</h3>
+  <div class="scene">
+    <svg class="art" aria-hidden="true"><defs><pattern id="chess-sq" width="80" height="80" patternUnits="userSpaceOnUse"><rect class="board-sq" width="40" height="40"/><rect class="board-sq" x="40" y="40" width="40" height="40"/></pattern></defs><rect width="100%" height="100%" fill="url(#chess-sq)"/></svg>
+    <div class="row" style="--n:3">
+      <div class="item"><h3>Dungeons &amp; Dragons</h3><p class="meta">Tabletop role-playing.</p><p>As a game master, I guide my friends through their adventures.</p></div>
+      <div class="item"><h3>Chess</h3><p>I play whenever I have time to kill.</p></div>
+      <div class="item"><h3>Any board game, really</h3><ul class="games"><li>Bang!</li><li>Elixir</li><li>Carcassonne</li><li>And more</li></ul></div>
+    </div>
+  </div>
 </section>
 
 <!-- CIVIC -->
 <section class="view" id="civic">
   <h2>Civic Engagement</h2>
-  <p class="intro">How I take part in the life of my school and my community.</p>
-  <div class="row" style="--n:1"><div class="item todo"><h3>To be completed</h3><p class="meta">Associations, student life, volunteering.</p></div></div>
+  <p class="intro">How I get involved in my community.</p>
+  <h3 class="sub">Awareness through theatre</h3>
+  <div class="row" style="--n:1">
+    <div class="item"><h3>Le procès de King Kong</h3><p class="meta">Interactive play</p><p>An interactive play with actors and a real judge, used to talk about harassment and sexual and gender-based violence.</p><p class="meta">My role, the date and the audience to add.</p></div>
+  </div>
+  <h3 class="sub">Giving back</h3>
+  <div class="row" style="--n:1">
+    <div class="item"><h3>Blood donation</h3><p class="meta">Registered donor · several times a year</p><p>I hold a blood donor card and give blood several times a year.</p></div>
+  </div>
+  <h3 class="sub">Street outreach</h3>
+  <div class="row" style="--n:1">
+    <div class="item next"><h3>Maraudes</h3><p class="meta">Planned</p><p>I intend to join evening outreach rounds (maraudes) to meet and support people living on the street.</p></div>
+  </div>
 </section>
 
 <!-- CONTACT -->
 <section class="view" id="contact">
   <h2>Contact</h2>
-  <p class="intro">The easiest way to reach me is a message on LinkedIn.</p>
-  <div class="row" style="--n:1"><div class="item"><p><a href="https://linkedin.com/in/theo-felgines">linkedin.com/in/theo-felgines</a></p><p class="meta">Toulouse, France</p></div></div>
+  <p class="intro">Write to me by email or send a message on LinkedIn.</p>
+  <div class="row" style="--n:3">
+    <div class="item"><h3>Personal email</h3><p class="meta">Best for general messages.</p><a class="mail" href="mailto:felgines.theo@gmail.com">felgines.theo@gmail.com</a></div>
+    <div class="item"><h3>School email</h3><p class="meta">INP-ENSEEIHT (N7).</p><a class="mail" href="mailto:theo.felgines@etu.inp-n7.fr">theo.felgines@etu.inp-n7.fr</a></div>
+    <div class="item"><h3>SIAAP email</h3><p class="meta">Work-study programme.</p><a class="mail" href="mailto:theo.felgines@siaap.fr">theo.felgines@siaap.fr</a></div>
+  </div>
+  <div class="row" style="--n:1">
+    <div class="item"><h3>LinkedIn</h3><p class="meta">Toulouse, France</p><a class="mail" href="https://linkedin.com/in/theo-felgines">linkedin.com/in/theo-felgines</a></div>
+  </div>
 </section>
 </main>
 <footer><div class="wrap">© 2026 Theo Felgines</div></footer>
@@ -223,7 +304,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
   function wAt(x){var d=(x-xb)/sg; return W0-D*Math.exp(-d*d);}
   function dwdx(x){var d=(x-xb)/sg; return 2*D*d/sg*Math.exp(-d*d);}
   function initParts(){
-    parts=[]; var n=Math.max(70,Math.round(W*H/2800));
+    parts=[]; var n=Math.max(70,Math.round(W*H/3600));
     for(var i=0;i<n;i++) parts.push({x:Math.random()*W,e:(Math.random()*2-1)*.92});
   }
   function resize(){
@@ -252,27 +333,17 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
     ctx.beginPath(); for(x=0;x<=W;x+=4){ if(x===0) ctx.moveTo(x,yc-wAt(x)/2); else ctx.lineTo(x,yc-wAt(x)/2);} ctx.stroke();
     ctx.beginPath(); for(x=0;x<=W;x+=4){ if(x===0) ctx.moveTo(x,yc+wAt(x)/2); else ctx.lineTo(x,yc+wAt(x)/2);} ctx.stroke();
     ctx.globalAlpha=1;
-    /* velocity field: arrows along streamlines, length and colour follow speed */
-    ctx.lineWidth=1.3; ctx.lineCap='round';
-    for(var gx=30; gx<W; gx+=40){
-      var w=wAt(gx), r=W0/w, t=(r-1)/(RMAX-1);
-      for(var k=0;k<7;k++){
-        e=-.84+k*.28;
-        var y=yc+e*w/2, ang=Math.atan(e*dwdx(gx)/2), cx=Math.cos(ang), sx=Math.sin(ang), len=11*r;
-        var x1=gx-len/2*cx, y1=y-len/2*sx, x2=gx+len/2*cx, y2=y+len/2*sx;
-        ctx.strokeStyle=colAt(t,.85);
-        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
-        ctx.moveTo(x2,y2); ctx.lineTo(x2-4*Math.cos(ang-.5),y2-4*Math.sin(ang-.5));
-        ctx.moveTo(x2,y2); ctx.lineTo(x2-4*Math.cos(ang+.5),y2-4*Math.sin(ang+.5));
-        ctx.stroke();
-      }
-    }
-    /* particles */
-    ctx.lineWidth=1.8;
+    /* moving arrows: each one points along the local flow and is coloured by its speed */
+    ctx.lineWidth=1.7; ctx.lineCap='round'; ctx.lineJoin='round';
     for(i=0;i<parts.length;i++){
-      var p=parts[i], rr=W0/wAt(p.x), xa=p.x-PXS*rr*.12;
+      var p=parts[i], rr=W0/wAt(p.x), py=yc+p.e*wAt(p.x)/2;
+      var ang=Math.atan(p.e*dwdx(p.x)/2), ca=Math.cos(ang), sa=Math.sin(ang), len=9+7*rr;
+      var tx=p.x-len*ca, ty=py-len*sa;
       ctx.strokeStyle=colAt((rr-1)/(RMAX-1),.9);
-      ctx.beginPath(); ctx.moveTo(xa,yc+p.e*wAt(xa)/2); ctx.lineTo(p.x,yc+p.e*wAt(p.x)/2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(p.x,py);
+      ctx.moveTo(p.x,py); ctx.lineTo(p.x-5*Math.cos(ang-.5),py-5*Math.sin(ang-.5));
+      ctx.moveTo(p.x,py); ctx.lineTo(p.x-5*Math.cos(ang+.5),py-5*Math.sin(ang+.5));
+      ctx.stroke();
     }
     /* bridge deck, seen from above */
     ctx.fillStyle=ink; ctx.globalAlpha=.12; ctx.fillRect(xb-14,0,28,H); ctx.globalAlpha=.6;
